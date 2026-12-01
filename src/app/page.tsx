@@ -2,6 +2,7 @@ import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Services } from "@/components/Services";
 import { About } from "@/components/About";
+import { GallerySlider } from "@/components/GallerySlider";
 import { Experience } from "@/components/Experience";
 import { Skills } from "@/components/Skills";
 import { Process } from "@/components/Process";
@@ -18,6 +19,7 @@ export default function HomePage() {
         <Hero />
         <Services />
         <About />
+        <GallerySlider />
         <Experience />
         <Skills />
         <Process />

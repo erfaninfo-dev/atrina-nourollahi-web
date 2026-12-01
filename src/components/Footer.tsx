@@ -12,6 +12,7 @@ export function Footer() {
     { href: "#home", label: dict.nav.home },
     { href: "#services", label: dict.nav.services },
     { href: "#about", label: dict.nav.about },
+    { href: "#gallery", label: locale === "fa" ? "گالری" : "Gallery" },
     { href: "#experience", label: dict.nav.experience },
     { href: "#skills", label: dict.nav.skills },
     { href: "#contact", label: dict.nav.contact },
