@@ -11,9 +11,9 @@ export function Footer() {
   const quickLinks = [
     { href: "#home", label: dict.nav.home },
     { href: "#services", label: dict.nav.services },
-    { href: "#about", label: locale === "fa" ? "درباره من" : "About" },
-    { href: "#process", label: dict.nav.process },
-    { href: "#faq", label: dict.nav.faq },
+    { href: "#about", label: dict.nav.about },
+    { href: "#experience", label: dict.nav.experience },
+    { href: "#skills", label: dict.nav.skills },
     { href: "#contact", label: dict.nav.contact },
   ];
 

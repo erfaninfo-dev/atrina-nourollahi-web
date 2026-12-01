@@ -4,24 +4,24 @@ import React from "react";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
-  Building2,
   Check,
-  Gauge,
-  Layers,
-  LayoutTemplate,
-  ShoppingBag,
-  UserRound,
+  Globe,
+  Megaphone,
+  Palette,
+  PenTool,
+  Target,
+  Video,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import type { ServiceItem } from "@/locales/types";
 
 const iconMap: Record<ServiceItem["icon"], React.ComponentType<{ className?: string }>> = {
-  building: Building2,
-  shopping: ShoppingBag,
-  sparkles: LayoutTemplate,
-  user: UserRound,
-  layers: Layers,
-  gauge: Gauge,
+  megaphone: Megaphone,
+  video: Video,
+  target: Target,
+  pen: PenTool,
+  palette: Palette,
+  globe: Globe,
 };
 
 export function Services() {
@@ -33,7 +33,6 @@ export function Services() {
       className="relative bg-[#faf9fc] py-10 sm:py-12 dark:bg-[#120f1d]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Editorial Asymmetric Header */}
         <div className="grid items-end gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-3">
@@ -51,7 +50,6 @@ export function Services() {
           </p>
         </div>
 
-        {/* Clean Architectural Services Grid */}
         <div className="mt-8 grid gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
           {dict.services.items.map((service, index) => {
             const Icon = iconMap[service.icon];

@@ -6,30 +6,27 @@ export interface ServiceItem {
   description: string;
   tag: string;
   features: string[];
-  icon: "building" | "shopping" | "sparkles" | "user" | "layers" | "gauge";
+  icon: "megaphone" | "video" | "target" | "pen" | "palette" | "globe";
 }
 
-export interface PortfolioItem {
+export interface ExperienceItem {
   id: string;
-  title: string;
-  category: "ecommerce" | "corporate" | "landing" | "personal";
-  categoryLabel: string;
-  shortDesc: string;
-  fullDesc: string;
-  client: string;
-  year: string;
-  tech: string[];
+  company: string;
+  role: string;
+  period: string;
+  sector?: string;
+  current?: boolean;
   highlights: string[];
-  accentFrom: string;
-  accentTo: string;
-  previewUrl: string;
-  metrics: { label: string; value: string }[];
 }
 
-export interface AdvantageItem {
+export interface SkillGroup {
   title: string;
-  description: string;
-  icon: "smartphone" | "zap" | "search" | "palette" | "code" | "shield";
+  items: string[];
+}
+
+export interface EducationItem {
+  degree: string;
+  institution?: string;
 }
 
 export interface ProcessStep {
@@ -37,28 +34,6 @@ export interface ProcessStep {
   title: string;
   description: string;
   duration: string;
-}
-
-export interface PricingTier {
-  id: string;
-  name: string;
-  subtitle: string;
-  price: string;
-  unit: string;
-  popular?: boolean;
-  badge?: string;
-  features: string[];
-  cta: string;
-  serviceValue: string;
-}
-
-export interface TestimonialItem {
-  name: string;
-  role: string;
-  project: string;
-  quote: string;
-  rating: number;
-  initials: string;
 }
 
 export interface FaqItem {
@@ -79,9 +54,9 @@ export interface Dictionary {
   nav: {
     home: string;
     services: string;
-    portfolio: string;
-    process: string;
-    pricing: string;
+    about: string;
+    experience: string;
+    skills: string;
     faq: string;
     contact: string;
     cta: string;
@@ -98,9 +73,6 @@ export interface Dictionary {
     mockupTitle: string;
     mockupSubtitle: string;
     mockupBadge: string;
-    mockupSpeed: string;
-    mockupSeo: string;
-    mockupResponsive: string;
     metrics: {
       value: string;
       label: string;
@@ -117,60 +89,37 @@ export interface Dictionary {
     title: string;
     lead: string;
     body: string;
-    quote: string;
-    highlights: string[];
+    educationTitle: string;
+    education: EducationItem[];
+    strengthsTitle: string;
+    strengths: string[];
     badgeTitle: string;
     badgeSubtitle: string;
     cta: string;
   };
-  portfolio: {
+  experience: {
     eyebrow: string;
     title: string;
     subtitle: string;
-    filters: {
-      all: string;
-      ecommerce: string;
-      corporate: string;
-      landing: string;
-      personal: string;
-    };
-    viewDetails: string;
-    modal: {
-      client: string;
-      year: string;
-      overview: string;
-      keyFeatures: string;
-      techStack: string;
-      livePreview: string;
-      orderSimilar: string;
-      close: string;
-    };
-    items: PortfolioItem[];
+    currentBadge: string;
+    sectorLabel: string;
+    items: ExperienceItem[];
   };
-  advantages: {
+  skills: {
     eyebrow: string;
     title: string;
     subtitle: string;
-    items: AdvantageItem[];
+    groups: SkillGroup[];
+    softwareTitle: string;
+    software: string[];
+    softSkillsTitle: string;
+    softSkills: string[];
   };
   process: {
     eyebrow: string;
     title: string;
     subtitle: string;
     steps: ProcessStep[];
-  };
-  pricing: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    note: string;
-    tiers: PricingTier[];
-  };
-  testimonials: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    items: TestimonialItem[];
   };
   faq: {
     eyebrow: string;

@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, GraduationCap } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export function About() {
@@ -16,7 +16,7 @@ export function About() {
       className="relative border-y border-slate-100 bg-white py-10 sm:py-12 dark:border-violet-950/60 dark:bg-[#0e0c16]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Clean Studio Portrait Frame */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -46,7 +46,7 @@ export function About() {
             </div>
           </motion.div>
 
-          {/* Story & Philosophy */}
+          {/* Professional Summary & Education */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -65,7 +65,7 @@ export function About() {
               {dict.about.title}
             </h2>
 
-            <p className="mt-5 text-base font-medium leading-8 text-slate-800 dark:text-slate-100">
+            <p className="mt-4 text-base font-semibold leading-8 text-slate-800 dark:text-slate-100">
               {dict.about.lead}
             </p>
 
@@ -73,23 +73,31 @@ export function About() {
               {dict.about.body}
             </p>
 
-            <blockquote className="mt-6 border-s-2 border-violet-700 ps-4 text-sm font-semibold leading-7 text-slate-800 dark:border-violet-400 dark:text-violet-100">
-              «{dict.about.quote}»
-            </blockquote>
+            {/* Education & Certifications */}
+            <div className="mt-6 rounded-2xl border border-slate-200/80 bg-[#faf9fc] p-5 dark:border-violet-900/50 dark:bg-[#161224]">
+              <div className="flex items-center gap-2 text-sm font-bold text-slate-950 dark:text-white">
+                <GraduationCap className="h-4 w-4 text-violet-700 dark:text-violet-400" />
+                <span>{dict.about.educationTitle}</span>
+              </div>
+              <ul className="mt-3 space-y-2">
+                {dict.about.education.map((edu, idx) => (
+                  <li
+                    key={idx}
+                    className="flex flex-wrap items-center gap-1.5 text-sm text-slate-700 dark:text-slate-200"
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-violet-600 dark:bg-violet-400" />
+                    <span className="font-semibold">{edu.degree}</span>
+                    {edu.institution && (
+                      <span className="text-slate-500 dark:text-slate-400">
+                        — {edu.institution}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-            <ul className="mt-6 space-y-2.5">
-              {dict.about.highlights.map((item, idx) => (
-                <li
-                  key={idx}
-                  className="flex items-start gap-2.5 text-sm text-slate-600 dark:text-slate-300"
-                >
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-violet-700 dark:text-violet-400" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-8">
+            <div className="mt-7">
               <a
                 href="#contact"
                 className="group inline-flex items-center gap-2 rounded-xl bg-violet-700 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-violet-800 dark:bg-violet-600 dark:hover:bg-violet-500"

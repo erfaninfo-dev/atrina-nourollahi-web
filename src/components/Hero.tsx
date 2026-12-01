@@ -55,10 +55,10 @@ export function Hero() {
               </a>
 
               <a
-                href="#services"
+                href="#experience"
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-800 transition-colors hover:border-violet-300 hover:text-violet-700 sm:text-base dark:border-violet-900/70 dark:bg-transparent dark:text-slate-200 dark:hover:border-violet-600 dark:hover:text-violet-300"
               >
-                <span>{dict.nav.services}</span>
+                <span>{dict.hero.secondaryCta}</span>
               </a>
             </div>
 
