@@ -11,10 +11,10 @@ export function Footer() {
   const quickLinks = [
     { href: "#home", label: dict.nav.home },
     { href: "#services", label: dict.nav.services },
-    { href: "#portfolio", label: dict.nav.portfolio },
+    { href: "#about", label: locale === "fa" ? "درباره من" : "About" },
     { href: "#process", label: dict.nav.process },
-    { href: "#pricing", label: dict.nav.pricing },
     { href: "#faq", label: dict.nav.faq },
+    { href: "#contact", label: dict.nav.contact },
   ];
 
   return (

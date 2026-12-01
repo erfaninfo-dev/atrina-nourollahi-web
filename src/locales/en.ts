@@ -256,12 +256,6 @@ export const en: Dictionary = {
         icon: "smartphone",
       },
       {
-        title: "Ultra-Fast Next.js Performance",
-        description:
-          "Modern static and server rendering for instant page loads and top green Core Web Vitals scores.",
-        icon: "zap",
-      },
-      {
         title: "Technical SEO Foundation",
         description:
           "Clean semantic HTML, structured metadata, fast rendering, and crawlable architecture built for Google rankings.",
