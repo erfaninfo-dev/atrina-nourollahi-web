@@ -8,7 +8,7 @@ export function Process() {
   const { dict } = useLanguage();
 
   return (
-    <section id="process" className="relative py-12 sm:py-16">
+    <section id="process" className="relative py-10 sm:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <div className="flex items-center gap-3">
@@ -25,7 +25,7 @@ export function Process() {
           </p>
         </div>
 
-        <div className="relative mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="relative mt-8 grid gap-5 sm:mt-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Connecting Line (Desktop) */}
           <div className="pointer-events-none absolute inset-x-10 top-10 hidden h-px bg-gradient-to-r from-transparent via-violet-200 to-transparent lg:block dark:via-violet-800" />
 

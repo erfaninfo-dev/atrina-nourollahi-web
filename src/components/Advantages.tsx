@@ -26,7 +26,7 @@ export function Advantages() {
   const { dict } = useLanguage();
 
   return (
-    <section className="relative py-12 sm:py-16 bg-[#faf9fe] dark:bg-[#0e0a1c]">
+    <section className="relative py-10 sm:py-12 bg-[#faf9fe] dark:bg-[#0e0a1c]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <div className="flex items-center gap-3">
@@ -43,7 +43,7 @@ export function Advantages() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
           {dict.advantages.items.map((item, idx) => {
             const Icon = iconMap[item.icon];
             return (

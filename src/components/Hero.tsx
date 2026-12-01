@@ -13,7 +13,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative border-b border-slate-100 bg-white pt-24 pb-12 sm:pt-28 sm:pb-16 dark:border-violet-950/60 dark:bg-[#0e0c16]"
+      className="relative border-b border-slate-100 bg-white pt-24 pb-10 sm:pt-28 sm:pb-12 dark:border-violet-950/60 dark:bg-[#0e0c16]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
@@ -108,7 +108,7 @@ export function Hero() {
         </div>
 
         {/* Minimal Hairline Metrics Row */}
-        <div className="mt-16 grid grid-cols-2 gap-6 border-t border-slate-200/80 pt-10 sm:grid-cols-4 dark:border-violet-900/50">
+        <div className="mt-10 grid grid-cols-2 gap-6 border-t border-slate-200/80 pt-8 sm:mt-12 sm:grid-cols-4 dark:border-violet-900/50">
           {dict.hero.metrics.map((metric, idx) => (
             <div key={idx} className="flex flex-col">
               <span className="text-2xl font-extrabold text-slate-950 sm:text-3xl dark:text-white">

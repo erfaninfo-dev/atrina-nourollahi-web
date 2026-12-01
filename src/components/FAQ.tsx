@@ -12,7 +12,7 @@ export function FAQ() {
   return (
     <section
       id="faq"
-      className="relative py-12 sm:py-16 bg-[#faf9fe] dark:bg-[#0e0a1c]"
+      className="relative py-10 sm:py-12 bg-[#faf9fe] dark:bg-[#0e0a1c]"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
@@ -30,7 +30,7 @@ export function FAQ() {
           </p>
         </div>
 
-        <div className="mt-12 space-y-3.5">
+        <div className="mt-8 space-y-3 sm:mt-10">
           {dict.faq.items.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (

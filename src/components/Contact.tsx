@@ -63,7 +63,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-12 sm:py-16">
+    <section id="contact" className="relative py-10 sm:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <div className="flex items-center gap-3">
@@ -80,7 +80,7 @@ export function Contact() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-8 lg:grid-cols-12">
+        <div className="mt-8 grid gap-7 sm:mt-10 lg:grid-cols-12">
           {/* Inquiry Form */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}

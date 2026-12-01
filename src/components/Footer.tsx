@@ -18,7 +18,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="border-t border-violet-100 bg-[#faf9fe] pt-16 pb-10 dark:border-violet-900/50 dark:bg-[#0d0919]">
+    <footer className="border-t border-violet-100 bg-[#faf9fe] pt-12 pb-8 dark:border-violet-900/50 dark:bg-[#0d0919]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand */}

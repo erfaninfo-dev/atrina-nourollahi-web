@@ -30,7 +30,7 @@ export function Services() {
   return (
     <section
       id="services"
-      className="relative bg-[#faf9fc] py-12 sm:py-16 dark:bg-[#120f1d]"
+      className="relative bg-[#faf9fc] py-10 sm:py-12 dark:bg-[#120f1d]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Editorial Asymmetric Header */}
@@ -52,7 +52,7 @@ export function Services() {
         </div>
 
         {/* Clean Architectural Services Grid */}
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
           {dict.services.items.map((service, index) => {
             const Icon = iconMap[service.icon];
             const num = String(index + 1).padStart(2, "0");

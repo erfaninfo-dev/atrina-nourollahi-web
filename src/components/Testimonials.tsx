@@ -9,7 +9,7 @@ export function Testimonials() {
   const { dict } = useLanguage();
 
   return (
-    <section className="relative py-12 sm:py-16">
+    <section className="relative py-10 sm:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <div className="flex items-center gap-3">
@@ -26,7 +26,7 @@ export function Testimonials() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
+        <div className="mt-8 grid gap-5 sm:mt-10 md:grid-cols-3">
           {dict.testimonials.items.map((item, idx) => (
             <motion.div
               key={idx}
