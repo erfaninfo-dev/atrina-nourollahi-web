@@ -495,16 +495,22 @@ export const fa: Dictionary = {
       responseTime: "میانگین زمان پاسخگویی: کمتر از ۲ ساعت در روزهای کاری",
       channels: [
         {
+          id: "phone",
+          label: "تماس تلفنی",
+          value: "+98 937 382 2186",
+          href: "tel:+989373822186",
+        },
+        {
           id: "whatsapp",
           label: "واتساپ",
-          value: "+98 912 000 0000",
-          href: "https://wa.me/989120000000",
+          value: "+98 937 382 2186",
+          href: "https://wa.me/989373822186",
         },
         {
           id: "telegram",
           label: "تلگرام",
-          value: "@atrina_web",
-          href: "https://t.me/atrina_web",
+          value: "+98 937 382 2186",
+          href: "https://t.me/+989373822186",
         },
         {
           id: "instagram",

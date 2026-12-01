@@ -10,11 +10,13 @@ import {
   Linkedin,
   Mail,
   MessageCircle,
+  Phone,
   Send,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 const channelIcons: Record<string, React.ComponentType<{ className?: string }>> = {
+  phone: Phone,
   whatsapp: MessageCircle,
   telegram: Send,
   instagram: Instagram,
