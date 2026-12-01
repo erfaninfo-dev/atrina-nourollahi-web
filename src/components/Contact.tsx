@@ -247,7 +247,7 @@ export function Contact() {
                       alt={dict.brand.name}
                       fill
                       sizes="56px"
-                      className="object-cover object-[50%_20%]"
+                      className="object-cover object-[58%_26%]"
                     />
                   </div>
                   <span className="absolute bottom-0 end-0 h-3.5 w-3.5 rounded-full border-2 border-white bg-emerald-500 dark:border-[#191330]" />

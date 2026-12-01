@@ -25,14 +25,14 @@ export function About() {
             transition={{ duration: 0.45 }}
             className="lg:col-span-6"
           >
-            <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-[#faf9fc] p-2.5 dark:border-violet-900/60 dark:bg-[#151123]">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl">
+            <div className="mx-auto max-w-md overflow-hidden rounded-2xl border border-slate-200/90 bg-[#faf9fc] p-2.5 lg:max-w-lg dark:border-violet-900/60 dark:bg-[#151123]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl">
                 <Image
                   src="/images/atrina-studio.jpg"
                   alt={dict.brand.name}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-center"
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                  className="object-cover object-top"
                 />
               </div>
               <div className="flex items-center justify-between px-2 pt-3 pb-1 text-xs">

@@ -30,7 +30,7 @@ export function Footer() {
                   alt={dict.brand.name}
                   fill
                   sizes="40px"
-                  className="object-cover object-[50%_20%]"
+                  className="object-cover object-[58%_26%]"
                 />
               </span>
               <div>
