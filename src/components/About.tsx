@@ -28,7 +28,7 @@ export function About() {
             <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-[#faf9fc] p-2.5 dark:border-violet-900/60 dark:bg-[#151123]">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl">
                 <Image
-                  src="/images/atrina-studio.jpg"
+                  src="/images/atrina-studio.jpg?v=3"
                   alt={dict.brand.name}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"

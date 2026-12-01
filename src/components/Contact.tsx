@@ -243,7 +243,7 @@ export function Contact() {
                 <div className="relative h-14 w-14 shrink-0">
                   <div className="relative h-14 w-14 overflow-hidden rounded-full ring-2 ring-violet-500/30">
                     <Image
-                      src="/images/atrina-avatar.jpg"
+                      src="/images/atrina-avatar.jpg?v=3"
                       alt={dict.brand.name}
                       fill
                       sizes="56px"

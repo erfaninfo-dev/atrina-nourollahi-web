@@ -47,7 +47,7 @@ export function Navbar() {
         >
           <span className="relative h-10 w-10 overflow-hidden rounded-full ring-2 ring-violet-500/30 shadow-md shadow-violet-500/15 transition-transform duration-300 group-hover:scale-105">
             <Image
-              src="/images/atrina-avatar.jpg"
+              src="/images/atrina-avatar.jpg?v=3"
               alt={dict.brand.name}
               fill
               sizes="40px"

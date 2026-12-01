@@ -79,7 +79,7 @@ export function Hero() {
               <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-[#faf9fc] p-2.5 dark:border-violet-900/60 dark:bg-[#151123]">
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-violet-50/50 dark:bg-violet-950/30">
                   <Image
-                    src="/images/atrina-hero.jpg"
+                    src="/images/atrina-hero.jpg?v=3"
                     alt={dict.brand.name}
                     fill
                     priority
