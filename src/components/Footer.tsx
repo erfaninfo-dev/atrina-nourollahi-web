@@ -27,7 +27,7 @@ export function Footer() {
             <a href="#home" className="inline-flex items-center gap-2.5">
               <span className="relative h-10 w-10 overflow-hidden rounded-full ring-2 ring-violet-500/30 shadow-md shadow-violet-500/15">
                 <Image
-                  src="/images/atrina-avatar.jpg?v=3"
+                  src="/images/hadis-avatar.jpg"
                   alt={dict.brand.name}
                   fill
                   sizes="40px"

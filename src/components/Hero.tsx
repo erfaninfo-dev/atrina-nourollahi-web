@@ -77,14 +77,14 @@ export function Hero() {
           >
             <div className="mx-auto max-w-md lg:max-w-none">
               <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-[#faf9fc] p-2.5 dark:border-violet-900/60 dark:bg-[#151123]">
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-violet-50/50 dark:bg-violet-950/30">
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-violet-50/50 dark:bg-violet-950/30">
                   <Image
-                    src="/images/atrina-hero.jpg?v=3"
+                    src="/images/hadis-studio.jpg"
                     alt={dict.brand.name}
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover object-center"
+                    className="object-cover object-top"
                   />
                 </div>
 
