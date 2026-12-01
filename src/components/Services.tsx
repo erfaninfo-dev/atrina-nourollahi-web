@@ -30,7 +30,7 @@ export function Services() {
   return (
     <section
       id="services"
-      className="relative bg-[#faf9fc] py-20 sm:py-28 dark:bg-[#120f1d]"
+      className="relative bg-[#faf9fc] py-12 sm:py-16 dark:bg-[#120f1d]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Editorial Asymmetric Header */}

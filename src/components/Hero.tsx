@@ -13,7 +13,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative border-b border-slate-100 bg-white pt-28 pb-16 sm:pt-36 sm:pb-24 dark:border-violet-950/60 dark:bg-[#0e0c16]"
+      className="relative border-b border-slate-100 bg-white pt-24 pb-12 sm:pt-28 sm:pb-16 dark:border-violet-950/60 dark:bg-[#0e0c16]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">

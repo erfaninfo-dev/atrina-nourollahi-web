@@ -26,7 +26,7 @@ export function Advantages() {
   const { dict } = useLanguage();
 
   return (
-    <section className="relative py-20 sm:py-28 bg-[#faf9fe] dark:bg-[#0e0a1c]">
+    <section className="relative py-12 sm:py-16 bg-[#faf9fe] dark:bg-[#0e0a1c]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <div className="flex items-center gap-3">
