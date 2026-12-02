@@ -1,4 +1,4 @@
-export type Locale = "fa" | "en";
+export type Locale = "fa" | "ku" | "en";
 
 export interface ServiceItem {
   id: string;

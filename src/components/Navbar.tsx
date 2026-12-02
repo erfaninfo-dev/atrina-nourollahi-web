@@ -3,12 +3,19 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { Globe, Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useLanguage } from "@/context/LanguageContext";
+import type { Locale } from "@/locales/types";
+
+const langOptions: { code: Locale; label: string }[] = [
+  { code: "fa", label: "فارسی" },
+  { code: "ku", label: "کوردی" },
+  { code: "en", label: "EN" },
+];
 
 export function Navbar() {
-  const { locale, toggleLocale, dict } = useLanguage();
+  const { locale, setLocale, dict } = useLanguage();
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -26,7 +33,10 @@ export function Navbar() {
     { href: "#home", label: dict.nav.home },
     { href: "#services", label: dict.nav.services },
     { href: "#about", label: dict.nav.about },
-    { href: "#gallery", label: locale === "fa" ? "گالری" : "Gallery" },
+    {
+      href: "#gallery",
+      label: locale === "fa" ? "گالری" : locale === "ku" ? "گالەری" : "Gallery",
+    },
     { href: "#experience", label: dict.nav.experience },
     { href: "#skills", label: dict.nav.skills },
     { href: "#faq", label: dict.nav.faq },
@@ -81,16 +91,30 @@ export function Navbar() {
 
         {/* Actions */}
         <div className="flex items-center gap-2">
-          {/* Language Switcher */}
-          <button
-            type="button"
-            onClick={toggleLocale}
-            aria-label="Switch Language"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-violet-200/80 bg-white/90 px-3 text-xs font-semibold text-slate-700 transition-all hover:border-violet-400 hover:text-violet-700 dark:border-violet-800/60 dark:bg-violet-950/40 dark:text-violet-100 dark:hover:border-violet-500"
+          {/* 3-Language Switcher */}
+          <div
+            role="group"
+            aria-label="Language Switcher"
+            className="inline-flex items-center rounded-full border border-violet-200/80 bg-white/90 p-0.5 dark:border-violet-800/60 dark:bg-violet-950/40"
           >
-            <Globe className="h-3.5 w-3.5 text-violet-600 dark:text-violet-300" />
-            <span>{locale === "fa" ? "EN" : "فارسی"}</span>
-          </button>
+            {langOptions.map((opt) => {
+              const active = locale === opt.code;
+              return (
+                <button
+                  key={opt.code}
+                  type="button"
+                  onClick={() => setLocale(opt.code)}
+                  className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    active
+                      ? "bg-violet-700 text-white dark:bg-violet-600"
+                      : "text-slate-600 hover:text-violet-700 dark:text-violet-200"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
 
           {/* Theme Toggle */}
           <button

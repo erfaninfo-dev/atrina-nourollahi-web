@@ -5,6 +5,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Film, Instagram, Play, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import type { Locale } from "@/locales/types";
 
 type MediaType = "video" | "image";
 type CategoryKey = "all" | "video" | "studio" | "events";
@@ -15,10 +16,8 @@ interface GalleryItem {
   category: Exclude<CategoryKey, "all">;
   src: string;
   poster?: string;
-  titleFa: string;
-  titleEn: string;
-  tagFa: string;
-  tagEn: string;
+  title: Record<Locale, string>;
+  tag: Record<Locale, string>;
 }
 
 const galleryItems: GalleryItem[] = [
@@ -28,146 +27,226 @@ const galleryItems: GalleryItem[] = [
     category: "video",
     src: "/gallery/00-showreel.mp4",
     poster: "/gallery/00-showreel-poster.jpg",
-    titleFa: "نمونه ویدئو و پشت‌صحنه اجرا",
-    titleEn: "Video Reel & Behind the Scenes",
-    tagFa: "ویدئو",
-    tagEn: "Video",
+    title: {
+      fa: "نمونه ویدئو و پشت‌صحنه اجرا",
+      ku: "نموونە ڤیدیۆ و پشت‌سەحنەی پێشکەشکردن",
+      en: "Video Reel & Behind the Scenes",
+    },
+    tag: { fa: "ویدئو", ku: "ڤیدیۆ", en: "Video" },
   },
   {
     id: "sunrobot",
     type: "image",
     category: "studio",
     src: "/gallery/01-sunrobot-video.jpg",
-    titleFa: "تولید محتوای رباتیک صنعتی — سان ربات",
-    titleEn: "Industrial Robotics Content — San Robot",
-    tagFa: "رباتیک و صنعت",
-    tagEn: "Robotics & Industry",
+    title: {
+      fa: "تولید محتوای رباتیک صنعتی — سان ربات",
+      ku: "دروستکردنی ناوەڕۆکی ڕۆبۆتیکی پیشەسازی — سان ڕۆبۆت",
+      en: "Industrial Robotics Content — San Robot",
+    },
+    tag: { fa: "رباتیک و صنعت", ku: "ڕۆبۆتیک و پیشەسازی", en: "Robotics & Industry" },
   },
   {
     id: "studio-filming",
     type: "image",
     category: "studio",
     src: "/gallery/02-studio-filming.jpg",
-    titleFa: "پشت‌صحنه تصویربرداری و تولید ویدئو در استودیو",
-    titleEn: "Behind the Scenes — Studio Video Production",
-    tagFa: "تصویربرداری",
-    tagEn: "Filming",
+    title: {
+      fa: "پشت‌صحنه تصویربرداری و تولید ویدئو در استودیو",
+      ku: "پشت‌سەحنەی وێنەگرتن و بەرهەمهێنانی ڤیدیۆ لە ستۆدیۆ",
+      en: "Behind the Scenes — Studio Video Production",
+    },
+    tag: { fa: "تصویربرداری", ku: "وێنەگرتن", en: "Filming" },
   },
   {
     id: "voice-studio",
     type: "image",
     category: "studio",
     src: "/gallery/03-voice-studio.jpg",
-    titleFa: "ضبط صدا و نریشن تبلیغاتی در استودیو",
-    titleEn: "Voiceover & Audio Recording Session",
-    tagFa: "استودیو صدا",
-    tagEn: "Audio Studio",
+    title: {
+      fa: "ضبط صدا و نریشن تبلیغاتی در استودیو",
+      ku: "تۆمارکردنی دەنگ و نەرەیشنی ڕیکلامی لە ستۆدیۆ",
+      en: "Voiceover & Audio Recording Session",
+    },
+    tag: { fa: "استودیو صدا", ku: "ستۆدیۆی دەنگ", en: "Audio Studio" },
   },
   {
     id: "presentation",
     type: "image",
     category: "studio",
     src: "/gallery/04-presentation.jpg",
-    titleFa: "اجرا و تولید محتوای معرفی خدمات",
-    titleEn: "On-Camera Brand Presentation",
-    tagFa: "اجرا و محتوا",
-    tagEn: "Presentation",
+    title: {
+      fa: "اجرا و تولید محتوای معرفی خدمات",
+      ku: "پێشکەشکردن و دروستکردنی ناوەڕۆکی ناساندنی خزمەتگوزاری",
+      en: "On-Camera Brand Presentation",
+    },
+    tag: { fa: "اجرا و محتوا", ku: "پێشکەشکردن", en: "Presentation" },
   },
   {
     id: "accounting-seminar",
     type: "image",
     category: "events",
     src: "/gallery/05-accounting-seminar.jpg",
-    titleFa: "همایش حسابدار آینده — خانه حسابداری",
-    titleEn: "Accountant of the Future Seminar",
-    tagFa: "همایش و رویداد",
-    tagEn: "Event",
+    title: {
+      fa: "همایش حسابدار آینده — خانه حسابداری",
+      ku: "کۆنفرانسی ژمێریاری داهاتوو — ماڵی ژمێریاری",
+      en: "Accountant of the Future Seminar",
+    },
+    tag: { fa: "همایش و رویداد", ku: "کۆنفرانس و بۆنە", en: "Event" },
   },
   {
     id: "exhibition",
     type: "image",
     category: "events",
     src: "/gallery/06-exhibition.jpg",
-    titleFa: "پوشش رسانه‌ای در نمایشگاه تخصصی",
-    titleEn: "Exhibition Media Coverage",
-    tagFa: "نمایشگاه",
-    tagEn: "Exhibition",
+    title: {
+      fa: "پوشش رسانه‌ای در نمایشگاه تخصصی",
+      ku: "ڕووماڵکردنی میدیایی لە پێشانگای تایبەت",
+      en: "Exhibition Media Coverage",
+    },
+    tag: { fa: "نمایشگاه", ku: "پێشانگا", en: "Exhibition" },
   },
   {
     id: "office-studio",
     type: "image",
     category: "studio",
     src: "/gallery/07-office-studio.jpg",
-    titleFa: "همکاری رسانه‌ای با مجموعه‌های تخصصی",
-    titleEn: "Media Collaboration with Brand Studios",
-    tagFa: "همکاری برند",
-    tagEn: "Brand Work",
+    title: {
+      fa: "همکاری رسانه‌ای با مجموعه‌های تخصصی",
+      ku: "هاوکاری میدیایی لەگەڵ کۆمپانیا و براندەکان",
+      en: "Media Collaboration with Brand Studios",
+    },
+    tag: { fa: "همکاری برند", ku: "هاوکاری براند", en: "Brand Work" },
   },
   {
     id: "accounting-firm",
     type: "image",
     category: "studio",
     src: "/gallery/08-accounting-firm.jpg",
-    titleFa: "تولید محتوای تخصصی حوزه مالی و حسابداری",
-    titleEn: "Finance & Accounting Content Production",
-    tagFa: "مالی و حسابداری",
-    tagEn: "Finance",
+    title: {
+      fa: "تولید محتوای تخصصی حوزه مالی و حسابداری",
+      ku: "دروستکردنی ناوەڕۆکی پسپۆڕانەی بواری دارایی و ژمێریاری",
+      en: "Finance & Accounting Content Production",
+    },
+    tag: { fa: "مالی و حسابداری", ku: "دارایی و ژمێریاری", en: "Finance" },
   },
   {
     id: "video-host",
     type: "image",
     category: "studio",
     src: "/gallery/09-video-host.jpg",
-    titleFa: "آماده‌سازی ضبط ویدئوی تبلیغاتی",
-    titleEn: "Preparing for Commercial Shoot",
-    tagFa: "تولید ویدئو",
-    tagEn: "Video Shoot",
+    title: {
+      fa: "آماده‌سازی ضبط ویدئوی تبلیغاتی",
+      ku: "ئامادەکاری بۆ تۆمارکردنی ڤیدیۆی ڕیکلامی",
+      en: "Preparing for Commercial Shoot",
+    },
+    tag: { fa: "تولید ویدئو", ku: "بەرهەمهێنانی ڤیدیۆ", en: "Video Shoot" },
   },
   {
     id: "presenter",
     type: "image",
     category: "studio",
     src: "/gallery/10-presenter.jpg",
-    titleFa: "ضبط محتوای تصویری با تجهیزات حرفه‌ای",
-    titleEn: "Recording with Professional Audio Gear",
-    tagFa: "تولید محتوا",
-    tagEn: "Content",
+    title: {
+      fa: "ضبط محتوای تصویری با تجهیزات حرفه‌ای",
+      ku: "تۆمارکردنی ناوەڕۆکی بینراو بە کەرەستەی پیشەیی",
+      en: "Recording with Professional Audio Gear",
+    },
+    tag: { fa: "تولید محتوا", ku: "دروستکردنی ناوەڕۆک", en: "Content" },
   },
   {
     id: "conference-hall",
     type: "image",
     category: "events",
     src: "/gallery/11-conference-hall.jpg",
-    titleFa: "حضور در رویدادها و سمینارهای تخصصی",
-    titleEn: "Industry Seminars & Conferences",
-    tagFa: "رویداد",
-    tagEn: "Conference",
+    title: {
+      fa: "حضور در رویدادها و سمینارهای تخصصی",
+      ku: "بەشداریکردن لە بۆنە و سمینارە پسپۆڕییەکاندا",
+      en: "Industry Seminars & Conferences",
+    },
+    tag: { fa: "رویداد", ku: "بۆنە", en: "Conference" },
   },
   {
     id: "seminar-audience",
     type: "image",
     category: "events",
     src: "/gallery/12-seminar-audience.jpg",
-    titleFa: "مشارکت و پوشش همایش‌های تخصصی",
-    titleEn: "Seminar Participation & Coverage",
-    tagFa: "سمینار",
-    tagEn: "Seminar",
+    title: {
+      fa: "مشارکت و پوشش همایش‌های تخصصی",
+      ku: "بەشداریکردن و ڕووماڵکردنی سمینارەکان",
+      en: "Seminar Participation & Coverage",
+    },
+    tag: { fa: "سمینار", ku: "سمینار", en: "Seminar" },
   },
   {
     id: "seminar-badge",
     type: "image",
     category: "events",
     src: "/gallery/13-seminar-badge.jpg",
-    titleFa: "سمینار تخصصی حسابدار آینده",
-    titleEn: "Accountant of the Future Conference",
-    tagFa: "سمینار",
-    tagEn: "Seminar",
+    title: {
+      fa: "سمینار تخصصی حسابدار آینده",
+      ku: "سمیناری تایبەتی ژمێریاری داهاتوو",
+      en: "Accountant of the Future Conference",
+    },
+    tag: { fa: "سمینار", ku: "سمینار", en: "Seminar" },
   },
 ];
 
+const uiCopy: Record<
+  Locale,
+  {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    prev: string;
+    next: string;
+    tabs: { all: string; video: string; studio: string; events: string };
+  }
+> = {
+  fa: {
+    eyebrow: "گالری و نمونه‌کارها",
+    title: "تصاویر پشت‌صحنه، رویدادها و نمونه ویدئو",
+    subtitle: "روی هر تصویر یا ویدئو کلیک کنید تا در ابعاد کامل نمایش داده شود.",
+    prev: "قبلی",
+    next: "بعدی",
+    tabs: {
+      all: "همه",
+      video: "ویدئو",
+      studio: "تولید محتوا و استودیو",
+      events: "رویدادها و همایش‌ها",
+    },
+  },
+  ku: {
+    eyebrow: "گالەری و نموونەکارەکان",
+    title: "وێنەکانی پشت‌سەحنە، بۆنەکان و نموونە ڤیدیۆ",
+    subtitle: "کرتە لەسەر هەر وێنە یان ڤیدیۆیەک بکە بۆ بینین بە قەبارەی تەواو.",
+    prev: "پێشوو",
+    next: "دواتر",
+    tabs: {
+      all: "هەمووی",
+      video: "ڤیدیۆ",
+      studio: "ناوەڕۆک و ستۆدیۆ",
+      events: "بۆنە و کۆنفرانسەکان",
+    },
+  },
+  en: {
+    eyebrow: "Gallery & Portfolio",
+    title: "Behind the Scenes, Events & Video Reel",
+    subtitle: "Click any photo or video to view it in full screen.",
+    prev: "Previous",
+    next: "Next",
+    tabs: {
+      all: "All",
+      video: "Video",
+      studio: "Studio & Content",
+      events: "Events & Seminars",
+    },
+  },
+};
+
 export function GallerySlider() {
   const { locale, dir } = useLanguage();
-  const isFa = locale === "fa";
+  const copy = uiCopy[locale];
   const trackRef = useRef<HTMLDivElement>(null);
 
   const [filter, setFilter] = useState<CategoryKey>("all");
@@ -202,10 +281,10 @@ export function GallerySlider() {
   };
 
   const tabs: { key: CategoryKey; label: string }[] = [
-    { key: "all", label: isFa ? "همه" : "All" },
-    { key: "video", label: isFa ? "ویدئو" : "Video" },
-    { key: "studio", label: isFa ? "تولید محتوا و استودیو" : "Studio & Content" },
-    { key: "events", label: isFa ? "رویدادها و همایش‌ها" : "Events & Seminars" },
+    { key: "all", label: copy.tabs.all },
+    { key: "video", label: copy.tabs.video },
+    { key: "studio", label: copy.tabs.studio },
+    { key: "events", label: copy.tabs.events },
   ];
 
   return (
@@ -220,18 +299,14 @@ export function GallerySlider() {
             <div className="flex items-center gap-3">
               <span className="h-[2px] w-6 bg-violet-700 dark:bg-violet-400" />
               <span className="text-xs font-semibold text-violet-700 sm:text-sm dark:text-violet-300">
-                {isFa ? "گالری و نمونه‌کارها" : "Gallery & Portfolio"}
+                {copy.eyebrow}
               </span>
             </div>
             <h2 className="mt-3 text-2xl font-extrabold text-slate-950 sm:text-4xl dark:text-white">
-              {isFa
-                ? "تصاویر پشت‌صحنه، رویدادها و نمونه ویدئو"
-                : "Behind the Scenes, Events & Video Reel"}
+              {copy.title}
             </h2>
             <p className="mt-2.5 text-sm leading-7 text-slate-600 sm:text-base dark:text-slate-300">
-              {isFa
-                ? "روی هر تصویر یا ویدئو کلیک کنید تا در ابعاد کامل نمایش داده شود."
-                : "Click any photo or video to view it in full screen."}
+              {copy.subtitle}
             </p>
           </div>
 
@@ -250,7 +325,7 @@ export function GallerySlider() {
               <button
                 type="button"
                 onClick={() => scrollTrack("prev")}
-                aria-label={isFa ? "قبلی" : "Previous"}
+                aria-label={copy.prev}
                 className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:border-violet-400 hover:text-violet-700 dark:border-violet-900/60 dark:bg-[#161224] dark:text-slate-200"
               >
                 {dir === "rtl" ? (
@@ -262,7 +337,7 @@ export function GallerySlider() {
               <button
                 type="button"
                 onClick={() => scrollTrack("next")}
-                aria-label={isFa ? "بعدی" : "Next"}
+                aria-label={copy.next}
                 className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:border-violet-400 hover:text-violet-700 dark:border-violet-900/60 dark:bg-[#161224] dark:text-slate-200"
               >
                 {dir === "rtl" ? (
@@ -315,7 +390,7 @@ export function GallerySlider() {
               <div className="relative aspect-[3/4] w-full overflow-hidden bg-slate-100 dark:bg-[#1b162d]">
                 <Image
                   src={item.type === "video" ? item.poster || item.src : item.src}
-                  alt={isFa ? item.titleFa : item.titleEn}
+                  alt={item.title[locale]}
                   fill
                   sizes="290px"
                   className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
@@ -324,7 +399,7 @@ export function GallerySlider() {
                 {/* Top Tag */}
                 <span className="absolute top-3 start-3 inline-flex items-center gap-1 rounded-md bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-violet-800 backdrop-blur-sm dark:bg-[#140f26]/90 dark:text-violet-200">
                   {item.type === "video" && <Film className="h-3 w-3" />}
-                  {isFa ? item.tagFa : item.tagEn}
+                  {item.tag[locale]}
                 </span>
 
                 {/* Video Play Overlay */}
@@ -339,7 +414,7 @@ export function GallerySlider() {
 
               <div className="p-3.5">
                 <p className="line-clamp-2 text-xs font-bold leading-6 text-slate-900 group-hover:text-violet-700 sm:text-sm dark:text-white dark:group-hover:text-violet-300">
-                  {isFa ? item.titleFa : item.titleEn}
+                  {item.title[locale]}
                 </p>
               </div>
             </button>
@@ -369,11 +444,10 @@ export function GallerySlider() {
               <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 text-white">
                 <div className="min-w-0">
                   <p className="truncate text-sm font-bold">
-                    {isFa ? openItem.titleFa : openItem.titleEn}
+                    {openItem.title[locale]}
                   </p>
                   <p className="text-[11px] text-violet-300">
-                    {isFa ? openItem.tagFa : openItem.tagEn} •{" "}
-                    {(activeIndex ?? 0) + 1} / {filtered.length}
+                    {openItem.tag[locale]} • {(activeIndex ?? 0) + 1} / {filtered.length}
                   </p>
                 </div>
                 <button
@@ -402,7 +476,7 @@ export function GallerySlider() {
                   <div className="relative h-[68vh] w-full">
                     <Image
                       src={openItem.src}
-                      alt={isFa ? openItem.titleFa : openItem.titleEn}
+                      alt={openItem.title[locale]}
                       fill
                       sizes="(max-width: 768px) 95vw, 768px"
                       className="object-contain"
@@ -415,7 +489,7 @@ export function GallerySlider() {
                     <button
                       type="button"
                       onClick={() => stepModal(-1)}
-                      aria-label="Previous"
+                      aria-label={copy.prev}
                       className="absolute start-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-violet-700"
                     >
                       {dir === "rtl" ? (
@@ -427,7 +501,7 @@ export function GallerySlider() {
                     <button
                       type="button"
                       onClick={() => stepModal(1)}
-                      aria-label="Next"
+                      aria-label={copy.next}
                       className="absolute end-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-violet-700"
                     >
                       {dir === "rtl" ? (

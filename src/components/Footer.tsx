@@ -4,15 +4,25 @@ import React from "react";
 import Image from "next/image";
 import { Globe } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import type { Locale } from "@/locales/types";
+
+const langOptions: { code: Locale; label: string }[] = [
+  { code: "fa", label: "فارسی" },
+  { code: "ku", label: "کوردی" },
+  { code: "en", label: "English" },
+];
 
 export function Footer() {
-  const { dict, locale, toggleLocale } = useLanguage();
+  const { dict, locale, setLocale } = useLanguage();
 
   const quickLinks = [
     { href: "#home", label: dict.nav.home },
     { href: "#services", label: dict.nav.services },
     { href: "#about", label: dict.nav.about },
-    { href: "#gallery", label: locale === "fa" ? "گالری" : "Gallery" },
+    {
+      href: "#gallery",
+      label: locale === "fa" ? "گالری" : locale === "ku" ? "گالەری" : "Gallery",
+    },
     { href: "#experience", label: dict.nav.experience },
     { href: "#skills", label: dict.nav.skills },
     { href: "#contact", label: dict.nav.contact },
@@ -48,14 +58,23 @@ export function Footer() {
               {dict.footer.summary}
             </p>
 
-            <button
-              type="button"
-              onClick={toggleLocale}
-              className="mt-5 inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-violet-400 hover:text-violet-700 dark:border-violet-800/70 dark:bg-[#16102b] dark:text-violet-200"
-            >
-              <Globe className="h-3.5 w-3.5 text-violet-600 dark:text-violet-300" />
-              <span>{locale === "fa" ? "Switch to English" : "تغییر زبان به فارسی"}</span>
-            </button>
+            <div className="mt-5 inline-flex items-center gap-1 rounded-full border border-violet-200 bg-white p-1 dark:border-violet-800/70 dark:bg-[#16102b]">
+              <Globe className="ms-2 h-3.5 w-3.5 text-violet-600 dark:text-violet-300" />
+              {langOptions.map((opt) => (
+                <button
+                  key={opt.code}
+                  type="button"
+                  onClick={() => setLocale(opt.code)}
+                  className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                    locale === opt.code
+                      ? "bg-violet-700 text-white dark:bg-violet-600"
+                      : "text-slate-600 hover:text-violet-700 dark:text-violet-200"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Quick Links */}

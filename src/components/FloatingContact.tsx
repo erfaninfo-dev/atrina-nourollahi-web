@@ -9,12 +9,38 @@ export function FloatingContact() {
   const { locale } = useLanguage();
   const [open, setOpen] = useState(false);
 
-  const isFa = locale === "fa";
+  const labels =
+    locale === "fa"
+      ? {
+          heading: "راه‌های ارتباط سریع",
+          button: "ارتباط",
+          aria: "ارتباط با ما",
+          whatsapp: "واتساپ",
+          telegram: "تلگرام",
+          phone: "تماس تلفنی",
+        }
+      : locale === "ku"
+        ? {
+            heading: "پەیوەندی خێرا",
+            button: "پەیوەندی",
+            aria: "پەیوەندیمان پێوە بکە",
+            whatsapp: "واتساپ",
+            telegram: "تێلێگرام",
+            phone: "پەیوەندی تەلەفۆنی",
+          }
+        : {
+            heading: "Quick Contact",
+            button: "Contact",
+            aria: "Contact",
+            whatsapp: "WhatsApp",
+            telegram: "Telegram",
+            phone: "Phone Call",
+          };
 
   const actions = [
     {
       id: "whatsapp",
-      label: isFa ? "واتساپ" : "WhatsApp",
+      label: labels.whatsapp,
       sub: "+98 937 382 2186",
       href: "https://wa.me/989373822186",
       icon: MessageCircle,
@@ -22,7 +48,7 @@ export function FloatingContact() {
     },
     {
       id: "telegram",
-      label: isFa ? "تلگرام" : "Telegram",
+      label: labels.telegram,
       sub: "+98 937 382 2186",
       href: "https://t.me/+989373822186",
       icon: Send,
@@ -30,7 +56,7 @@ export function FloatingContact() {
     },
     {
       id: "phone",
-      label: isFa ? "تماس تلفنی" : "Phone Call",
+      label: labels.phone,
       sub: "+98 937 382 2186",
       href: "tel:+989373822186",
       icon: Phone,
@@ -50,7 +76,7 @@ export function FloatingContact() {
             className="w-60 overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-900/10 dark:border-violet-900/70 dark:bg-[#161224]"
           >
             <div className="px-3 py-2 text-xs font-bold text-slate-500 dark:text-slate-400">
-              {isFa ? "راه‌های ارتباط سریع" : "Quick Contact"}
+              {labels.heading}
             </div>
             <div className="flex flex-col gap-1">
               {actions.map((item) => {
@@ -90,7 +116,7 @@ export function FloatingContact() {
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
-        aria-label={isFa ? "ارتباط با ما" : "Contact"}
+        aria-label={labels.aria}
         className="inline-flex items-center gap-2.5 rounded-full bg-violet-700 px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-violet-900/20 transition-all hover:bg-violet-800 focus:outline-none dark:bg-violet-600 dark:hover:bg-violet-500"
       >
         {open ? (
@@ -98,7 +124,7 @@ export function FloatingContact() {
         ) : (
           <MessageCircle className="h-4 w-4" />
         )}
-        <span>{isFa ? "ارتباط" : "Contact"}</span>
+        <span>{labels.button}</span>
       </button>
     </div>
   );

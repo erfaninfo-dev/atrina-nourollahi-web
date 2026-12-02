@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { fa } from "@/locales/fa";
+import { ku } from "@/locales/ku";
 import { en } from "@/locales/en";
 import type { Dictionary, Locale } from "@/locales/types";
 
@@ -19,6 +20,8 @@ const LanguageContext = createContext<LanguageContextValue | undefined>(undefine
 
 const STORAGE_KEY = "hadis-locale";
 
+const dictionaries: Record<Locale, Dictionary> = { fa, ku, en };
+
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("fa");
   const [selectedService, setSelectedService] = useState<string>("");
@@ -26,7 +29,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY) as Locale | null;
-      if (saved === "fa" || saved === "en") {
+      if (saved === "fa" || saved === "ku" || saved === "en") {
         setLocaleState(saved);
       }
     } catch {
@@ -35,10 +38,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const dir = locale === "fa" ? "rtl" : "ltr";
-    document.documentElement.lang = locale;
+    const dir = locale === "en" ? "ltr" : "rtl";
+    document.documentElement.lang = locale === "ku" ? "ckb" : locale;
     document.documentElement.dir = dir;
-    document.title = locale === "fa" ? fa.meta.title : en.meta.title;
+    document.title = dictionaries[locale].meta.title;
   }, [locale]);
 
   const setLocale = (next: Locale) => {
@@ -51,11 +54,13 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   };
 
   const toggleLocale = () => {
-    setLocale(locale === "fa" ? "en" : "fa");
+    const order: Locale[] = ["fa", "ku", "en"];
+    const next = order[(order.indexOf(locale) + 1) % order.length];
+    setLocale(next);
   };
 
-  const dict = locale === "fa" ? fa : en;
-  const dir = locale === "fa" ? "rtl" : "ltr";
+  const dict = dictionaries[locale];
+  const dir = locale === "en" ? "ltr" : "rtl";
 
   return (
     <LanguageContext.Provider
