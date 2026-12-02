@@ -16,23 +16,23 @@ export function Hero() {
       className="relative border-b border-slate-100 bg-white pt-24 pb-10 sm:pt-28 sm:pb-12 dark:border-violet-950/60 dark:bg-[#0e0c16]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
           {/* Editorial Copy Column */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="lg:col-span-7"
+            className="order-2 lg:order-1 lg:col-span-7"
           >
             {/* Minimal Eyebrow */}
-            <div className="mb-6 flex items-center gap-3">
+            <div className="mb-4 flex items-center gap-3 sm:mb-6">
               <span className="h-[2px] w-7 bg-violet-700 dark:bg-violet-400" />
               <span className="text-xs font-semibold tracking-wide text-violet-700 sm:text-sm dark:text-violet-300">
                 {dict.hero.badge}
               </span>
             </div>
 
-            <h1 className="text-3xl leading-[1.35] font-extrabold tracking-tight text-slate-950 sm:text-5xl sm:leading-[1.25] lg:text-[3.35rem] dark:text-white">
+            <h1 className="text-2xl leading-[1.45] font-extrabold tracking-tight text-slate-950 sm:text-4xl sm:leading-[1.3] lg:text-[3.25rem] lg:leading-[1.25] dark:text-white">
               {dict.hero.titleLine1}{" "}
               <span className="text-violet-700 dark:text-violet-400">
                 {dict.hero.titleHighlight}
@@ -40,7 +40,7 @@ export function Hero() {
               {dict.hero.titleLine2}
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-[17px] dark:text-slate-300">
+            <p className="mt-4 max-w-xl text-sm leading-7 text-slate-600 sm:mt-6 sm:text-[17px] sm:leading-8 dark:text-slate-300">
               {dict.hero.subtitle}
             </p>
 
@@ -73,7 +73,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08 }}
-            className="lg:col-span-5"
+            className="order-1 lg:order-2 lg:col-span-5"
           >
             <div className="mx-auto max-w-md lg:max-w-none">
               <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-[#faf9fc] p-2.5 dark:border-violet-900/60 dark:bg-[#151123]">
