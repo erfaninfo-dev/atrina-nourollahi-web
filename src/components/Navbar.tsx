@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Check, Globe, Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useLanguage } from "@/context/LanguageContext";
 import type { Locale } from "@/locales/types";
@@ -11,7 +11,7 @@ import type { Locale } from "@/locales/types";
 const langOptions: { code: Locale; label: string }[] = [
   { code: "fa", label: "فارسی" },
   { code: "ku", label: "کوردی" },
-  { code: "en", label: "EN" },
+  { code: "en", label: "English" },
 ];
 
 export function Navbar() {
@@ -20,6 +20,8 @@ export function Navbar() {
   const [mounted, setMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
+  const langMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -27,6 +29,16 @@ export function Navbar() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (langMenuRef.current && !langMenuRef.current.contains(e.target as Node)) {
+        setLangOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const navLinks = [
@@ -91,29 +103,53 @@ export function Navbar() {
 
         {/* Actions */}
         <div className="flex items-center gap-2">
-          {/* 3-Language Switcher */}
-          <div
-            role="group"
-            aria-label="Language Switcher"
-            className="inline-flex items-center rounded-full border border-violet-200/80 bg-white/90 p-0.5 dark:border-violet-800/60 dark:bg-violet-950/40"
-          >
-            {langOptions.map((opt) => {
-              const active = locale === opt.code;
-              return (
-                <button
-                  key={opt.code}
-                  type="button"
-                  onClick={() => setLocale(opt.code)}
-                  className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    active
-                      ? "bg-violet-700 text-white dark:bg-violet-600"
-                      : "text-slate-600 hover:text-violet-700 dark:text-violet-200"
-                  }`}
+          {/* Globe Language Dropdown */}
+          <div ref={langMenuRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setLangOpen((prev) => !prev)}
+              aria-expanded={langOpen}
+              aria-label="Select Language"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-violet-200/80 bg-white/90 text-slate-700 transition-all hover:border-violet-400 hover:text-violet-700 dark:border-violet-800/60 dark:bg-violet-950/40 dark:text-violet-200 dark:hover:border-violet-500"
+            >
+              <Globe className="h-4 w-4" />
+            </button>
+
+            <AnimatePresence>
+              {langOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -6, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6, scale: 0.96 }}
+                  transition={{ duration: 0.16 }}
+                  className="absolute end-0 top-full z-50 mt-2 w-36 overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg shadow-slate-900/10 dark:border-violet-900/70 dark:bg-[#161224]"
                 >
-                  {opt.label}
-                </button>
-              );
-            })}
+                  {langOptions.map((opt) => {
+                    const active = locale === opt.code;
+                    return (
+                      <button
+                        key={opt.code}
+                        type="button"
+                        onClick={() => {
+                          setLocale(opt.code);
+                          setLangOpen(false);
+                        }}
+                        className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
+                          active
+                            ? "bg-violet-50 text-violet-700 dark:bg-violet-950/70 dark:text-violet-200"
+                            : "text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-violet-950/40"
+                        }`}
+                      >
+                        <span>{opt.label}</span>
+                        {active && (
+                          <Check className="h-3.5 w-3.5 text-violet-700 dark:text-violet-300" />
+                        )}
+                      </button>
+                    );
+                  })}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           {/* Theme Toggle */}
