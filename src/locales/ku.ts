@@ -426,7 +426,7 @@ export const ku: Dictionary = {
     quickLinksTitle: "بەشەکانی سایت",
     servicesTitle: "بوارەکانی چالاکی",
     connectTitle: "پەیوەندی",
-    rights: "© ١٤٠٥ حەدیس نوورەڵڵاهی — هەموو مافەکان پارێزراون.",
+    rights: "© ١٤٠٥ Erfaninfo.com — هەموو مافەکان پارێزراون.",
     craftedWith: "بەڕێوەبردنی میدیا، دروستکردنی ناوەڕۆک و ڕیکلام",
   },
 };

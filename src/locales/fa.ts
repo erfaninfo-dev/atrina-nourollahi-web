@@ -426,7 +426,7 @@ export const fa: Dictionary = {
     quickLinksTitle: "بخش‌های سایت",
     servicesTitle: "حوزه‌های فعالیت",
     connectTitle: "ارتباط",
-    rights: "© ۱۴۰۵ حدیث نوراللهی — تمامی حقوق محفوظ است.",
+    rights: "© ۱۴۰۵ Erfaninfo.com — تمامی حقوق محفوظ است.",
     craftedWith: "مدیریت رسانه، تولید محتوا و تبلیغات",
   },
 };

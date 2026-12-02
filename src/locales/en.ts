@@ -426,7 +426,7 @@ export const en: Dictionary = {
     quickLinksTitle: "Navigation",
     servicesTitle: "Services",
     connectTitle: "Connect",
-    rights: "© 2026 Hadis Nourollahi. All rights reserved.",
+    rights: "© 2026 Erfaninfo.com — All rights reserved.",
     craftedWith: "Media Management, Content & Advertising",
   },
 };
